@@ -1,11 +1,12 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0">
-    <meta http-equiv="Refresh" content="0; url='https://example.com/'" />
-    <script>window.location.replace("https://example.com/");</script>
-</head>
-<body style="margin:0;padding:0;background-color:#ffffff;display:flex;justify-content:center;align-items:center;height:100vh;font-family:sans-serif;">
-    Redirecting...
-</body>
-</html>
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CatsBlox</title>
+<style>body{font-family:sans-serif;padding:32px;text-align:center}input,button{font-size:18px;padding:12px;width:100%;box-sizing:border-box;margin-top:12px}</style>
+<h2>CatsBlox</h2><p>Tempel alamat Netlify kamu (sekali saja):</p>
+<input id="u" type="url" placeholder="https://nama.netlify.app"><button id="b">Buka game</button><p id="m"></p>
+<script>
+const go=u=>location.replace(u);
+let s='';try{s=localStorage.getItem('url')||''}catch(e){}
+if(s)go(s);
+b.onclick=()=>{let v=u.value.trim().replace(/^(https?:\/\/)?/i,'https://');
+if(!/^https:\/\/[a-z0-9-]+\.netlify\.app(\/.*)?$/i.test(v)){m.textContent='Alamat harus berakhiran .netlify.app';return}
+try{localStorage.setItem('url',v)}catch(e){}go(v)};
+</script>
